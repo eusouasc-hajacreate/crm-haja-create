@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM Haja Create · Todo lead com próximo passo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --preto:#151515; --ciano:#16D4E1; --ciano-esc:#0FA3AE; --ciano-cl:#E3FAFB;
+    --branco:#FFFFFF; --off:#F5F4F1; --linha:#E5E3DD; --cinza:#5E5E5E; --r:2px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Sora',system-ui,sans-serif;color:var(--preto);background:var(--branco);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 40px}
+  .apoio{font-family:'Inter',sans-serif}
+
+  /* HERO */
+  .hero{background:var(--preto);color:var(--branco);position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;
+    background:linear-gradient(var(--ciano),var(--ciano)) center/34% 100% no-repeat,linear-gradient(var(--ciano),var(--ciano)) center/100% 34% no-repeat;opacity:.08}
+  .hero .wrap{padding-top:44px;padding-bottom:64px;position:relative;z-index:1}
+  .hero img{height:40px;display:block}
+  .eyebrow{margin-top:56px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--ciano);font-weight:600}
+  .hero h1{font-size:56px;line-height:1.05;font-weight:800;margin-top:14px;max-width:860px;letter-spacing:-.02em}
+  .hero h1 em{font-style:normal;color:var(--ciano)}
+  .hero p.lead{margin-top:20px;font-size:19px;line-height:1.55;color:#cfcfcf;max-width:740px;font-weight:300}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:48px;background:#2a2a2a;border:1px solid #2a2a2a;border-radius:var(--r)}
+  .stat{background:var(--preto);padding:22px 24px}
+  .stat b{display:block;font-size:30px;font-weight:700;color:var(--ciano);line-height:1.1}
+  .stat span{display:block;margin-top:8px;font-size:14px;color:#bdbdbd;font-family:'Inter',sans-serif;line-height:1.4}
+
+  section{padding:72px 0;border-bottom:1px solid var(--linha)}
+  section.off{background:var(--off)}
+  section.dark{background:var(--preto);color:var(--branco);border-bottom:0}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ciano-esc);font-weight:700}
+  section.dark .kicker{color:var(--ciano)}
+  h2{font-size:34px;font-weight:700;margin-top:10px;letter-spacing:-.01em}
+  .sub{margin-top:10px;color:var(--cinza);font-size:16px;line-height:1.6;max-width:780px;font-family:'Inter',sans-serif}
+  section.dark .sub{color:#bdbdbd}
+  .tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ciano-esc);margin-bottom:6px}
+  .node{border:1px solid var(--linha);border-radius:var(--r);padding:22px;background:var(--branco)}
+  .node h3{font-size:18px;font-weight:700}
+  .node p{margin-top:6px;font-size:14px;line-height:1.55;color:var(--cinza);font-family:'Inter',sans-serif}
+  .node.cyan{background:var(--ciano-cl);border-color:var(--ciano)}
+  .ilustra{font-family:'Inter',sans-serif;font-size:12px;color:var(--cinza);margin-top:14px}
+
+  /* JORNADA */
+  .journey{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:44px;position:relative}
+  .journey::before{content:"";position:absolute;left:4%;right:4%;top:22px;height:2px;background:var(--ciano)}
+  .step{position:relative;padding:0 10px;text-align:left}
+  .step .num{width:46px;height:46px;border-radius:var(--r);background:var(--preto);color:var(--ciano);font-weight:800;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;font-size:18px}
+  .step h3{font-size:15px;font-weight:700;margin-top:16px}
+  .step p{font-family:'Inter',sans-serif;font-size:13px;color:var(--cinza);line-height:1.5;margin-top:6px}
+
+  /* MOCK GERAL */
+  .mock{background:var(--branco);border:1px solid var(--linha);border-radius:var(--r);box-shadow:0 18px 40px -24px rgba(0,0,0,.35);overflow:hidden}
+  .mock-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--linha);background:var(--off)}
+  .mock-bar i{width:9px;height:9px;border-radius:50%;background:var(--linha);display:block}
+  .mock-bar span{margin-left:10px;font-family:'Inter',sans-serif;font-size:12px;color:var(--cinza);font-weight:600}
+
+  /* SHOWCASE (texto + mock) */
+  .show{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:center;margin-top:48px}
+  .show.rev{grid-template-columns:1.25fr 1fr}
+  .show.rev .txt{order:2}
+  .show h3{font-size:26px;font-weight:700;letter-spacing:-.01em}
+  .show .txt p{margin-top:12px;font-family:'Inter',sans-serif;font-size:15px;line-height:1.65;color:var(--cinza)}
+  .bul{list-style:none;margin-top:16px}
+  .bul li{font-family:'Inter',sans-serif;font-size:14px;line-height:1.5;padding:8px 0 8px 22px;position:relative;border-top:1px solid var(--linha)}
+  .bul li:first-child{border-top:0}
+  .bul li::before{content:"";position:absolute;left:0;top:14px;width:10px;height:10px;background:var(--ciano);border-radius:1px}
+
+  /* KANBAN */
+  .kanban{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px;background:var(--off)}
+  .col h4{font-family:'Inter',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--cinza);display:flex;justify-content:space-between;margin-bottom:8px}
+  .col h4 b{color:var(--preto)}
+  .card{background:var(--branco);border:1px solid var(--linha);border-radius:var(--r);padding:9px 10px;margin-bottom:8px;font-family:'Inter',sans-serif}
+  .card .n{font-size:12.5px;font-weight:600}
+  .card .m{font-size:11px;color:var(--cinza);margin-top:3px}
+  .pill{display:inline-block;font-size:10px;font-weight:600;padding:2px 6px;border-radius:var(--r);margin-top:6px;margin-right:4px;background:var(--ciano-cl);color:var(--ciano-esc)}
+  .pill.dk{background:var(--preto);color:var(--ciano)}
+  .pill.gr{background:var(--off);color:var(--cinza);border:1px solid var(--linha)}
+  .col.won .card{border-left:3px solid var(--ciano)}
+
+  /* INBOX */
+  .inbox{display:grid;grid-template-columns:200px 1fr;min-height:330px}
+  .ilist{border-right:1px solid var(--linha);background:var(--off)}
+  .it{padding:11px 12px;border-bottom:1px solid var(--linha);font-family:'Inter',sans-serif}
+  .it.on{background:var(--branco);border-left:3px solid var(--ciano)}
+  .it .n{font-size:12.5px;font-weight:600;display:flex;justify-content:space-between}
+  .it .n em{font-style:normal;font-size:10px;color:var(--cinza);font-weight:400}
+  .it .m{font-size:11px;color:var(--cinza);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chat{padding:16px;display:flex;flex-direction:column;gap:9px;font-family:'Inter',sans-serif}
+  .msg{max-width:78%;padding:9px 11px;border-radius:var(--r);font-size:12.5px;line-height:1.45}
+  .msg.in{background:var(--off);align-self:flex-start}
+  .msg.out{background:var(--ciano-cl);align-self:flex-end;border:1px solid #bdeff3}
+  .msg small{display:block;font-size:10px;color:var(--cinza);margin-top:4px}
+  .ai{display:inline-block;font-size:9.5px;font-weight:700;background:var(--preto);color:var(--ciano);padding:1px 5px;border-radius:var(--r);margin-right:4px;letter-spacing:.04em}
+  .sys{align-self:center;font-size:11px;color:var(--ciano-esc);background:var(--branco);border:1px dashed var(--ciano);padding:5px 9px;border-radius:var(--r)}
+
+  /* FOLLOW-UP */
+  .flowmock{padding:20px 22px;background:var(--branco)}
+  .fstep{display:flex;gap:12px;align-items:flex-start;position:relative;padding-bottom:16px}
+  .fstep:not(:last-child)::after{content:"";position:absolute;left:15px;top:32px;bottom:0;width:2px;background:var(--linha)}
+  .fic{flex:0 0 32px;height:32px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .fic.t{background:var(--preto);color:var(--ciano)}
+  .fic.w{background:var(--off);color:var(--cinza);border:1px solid var(--linha)}
+  .fic.m{background:var(--ciano-cl);color:var(--ciano-esc);border:1px solid var(--ciano)}
+  .fic.c{background:var(--branco);color:var(--preto);border:2px solid var(--preto)}
+  .fstep b{font-size:13.5px;display:block}
+  .fstep span{font-family:'Inter',sans-serif;font-size:12px;color:var(--cinza);display:block;margin-top:2px}
+
+  /* RADAR */
+  .radar{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px;background:var(--off)}
+  .rcol{background:var(--branco);border:1px solid var(--linha);border-radius:var(--r);padding:12px}
+  .rcol h4{font-size:12px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+  .rcol h4 i{font-style:normal;font-size:20px;font-weight:800}
+  .rcol.c1{border-top:3px solid var(--preto)} .rcol.c2{border-top:3px solid var(--ciano-esc)} .rcol.c3{border-top:3px solid var(--ciano)}
+  .rrow{font-family:'Inter',sans-serif;font-size:11.5px;padding:7px 0;border-top:1px solid var(--linha);display:flex;justify-content:space-between;margin-top:6px}
+  .rrow em{font-style:normal;color:var(--cinza);text-align:right}
+
+  /* REGRA */
+  .rule3{display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr;align-items:stretch;margin-top:36px}
+  .rblk{border-radius:var(--r);padding:20px;border:1px solid var(--linha);background:var(--branco)}
+  .rblk .w{font-size:28px;font-weight:800;color:var(--ciano-esc)}
+  .rblk p{font-family:'Inter',sans-serif;font-size:13.5px;color:var(--cinza);line-height:1.55;margin-top:8px}
+  .rblk.dk{background:var(--preto);border-color:var(--preto);color:var(--branco)}
+  .rblk.dk .w{color:var(--ciano)} .rblk.dk p{color:#cfcfcf}
+  .rarrow{display:flex;align-items:center;justify-content:center}
+  .rarrow::after{content:"";border-left:10px solid var(--ciano);border-top:7px solid transparent;border-bottom:7px solid transparent}
+  .ex{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .ex .node{padding:16px}
+  .ex .node h3{font-size:14px}
+  .ex .node p{font-size:13px}
+
+  /* GRID MODULOS */
+  .mods{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+  .mod{background:var(--branco);border:1px solid var(--linha);border-radius:var(--r);padding:22px;position:relative}
+  .mod::before{content:"";position:absolute;left:0;top:0;height:3px;width:56px;background:var(--ciano)}
+  .mod .ic{width:38px;height:38px;border-radius:var(--r);background:var(--preto);color:var(--ciano);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+  .mod h3{font-size:16px;font-weight:700;margin-top:14px}
+  .mod p{font-family:'Inter',sans-serif;font-size:13.5px;color:var(--cinza);line-height:1.55;margin-top:6px}
+
+  /* CASOS */
+  .cases{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:36px}
+  .case{border:1px solid #2a2a2a;border-radius:var(--r);padding:22px;background:#1c1c1c}
+  .case .when{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ciano)}
+  .case h3{font-size:18px;font-weight:700;margin-top:6px}
+  .case ol{list-style:none;margin-top:12px;counter-reset:c}
+  .case li{counter-increment:c;font-family:'Inter',sans-serif;font-size:13.5px;color:#cfcfcf;line-height:1.5;padding:6px 0 6px 28px;position:relative}
+  .case li::before{content:counter(c);position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:var(--r);background:var(--ciano);color:var(--preto);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+
+  /* CONTROLE */
+  .ctrl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+  .rule{border-left:3px solid var(--ciano);padding:6px 0 6px 18px}
+  .rule .n{font-size:13px;font-weight:700;color:var(--ciano-esc)}
+  .rule h3{font-size:18px;font-weight:700;margin-top:4px}
+  .rule p{font-family:'Inter',sans-serif;font-size:14px;color:var(--cinza);line-height:1.55;margin-top:6px}
+
+  /* METRICAS mock */
+  .dash{padding:16px;background:var(--off);display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .kpi{background:var(--branco);border:1px solid var(--linha);border-radius:var(--r);padding:12px}
+  .kpi span{font-family:'Inter',sans-serif;font-size:11px;color:var(--cinza)}
+  .kpi b{display:block;font-size:22px;font-weight:800;margin-top:4px}
+  .kpi.wide{grid-column:1/-1}
+  .bars{display:flex;align-items:flex-end;gap:8px;height:90px;margin-top:10px}
+  .bars i{flex:1;background:var(--ciano);border-radius:1px 1px 0 0;display:block}
+  .bars i:nth-child(odd){background:var(--ciano-esc)}
+  .funnel{margin-top:8px}
+  .funnel div{min-width:130px;white-space:nowrap;height:20px;background:var(--ciano);margin:5px 0;border-radius:1px;font-family:'Inter',sans-serif;font-size:10.5px;color:var(--preto);font-weight:600;display:flex;align-items:center;padding-left:8px}
+
+  footer{background:var(--preto);color:#bdbdbd;border-top:1px solid #2a2a2a}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:36px;padding-bottom:36px}
+  footer img{height:28px}
+  footer p{font-family:'Inter',sans-serif;font-size:13px}
+
+  @media (max-width:860px){
+    .wrap{padding:0 20px}
+    .hero .wrap{padding-top:28px;padding-bottom:44px}
+    .hero img{height:30px}
+    .eyebrow{margin-top:36px}
+    .hero h1{font-size:34px}
+    .hero p.lead{font-size:16px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat b{font-size:24px}
+    section{padding:48px 0}
+    h2{font-size:26px}
+    .journey{grid-template-columns:repeat(2,1fr);row-gap:24px}
+    .journey::before{display:none}
+    .show,.show.rev{grid-template-columns:1fr;gap:24px}
+    .show.rev .txt{order:0}
+    .show h3{font-size:22px}
+    .kanban{grid-template-columns:repeat(2,1fr)}
+    .inbox{grid-template-columns:1fr}
+    .ilist{display:none}
+    .radar{grid-template-columns:1fr}
+    .rule3{grid-template-columns:1fr}
+    .rarrow{height:26px}
+    .rarrow::after{border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid var(--ciano);border-bottom:0}
+    .ex,.mods,.cases,.ctrl{grid-template-columns:1fr}
+    .dash{grid-template-columns:1fr 1fr}
+    footer .wrap{flex-direction:column;gap:12px;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img src="logo-branco.png" alt="Haja Create">
+    <div class="eyebrow">CRM Haja Create</div>
+    <h1>Todo lead com <em>próximo passo</em>. Nenhuma venda esquecida.</h1>
+    <p class="lead">Um só lugar para conversar com quem compra, acompanhar cada negócio no funil e deixar a inteligência artificial cuidar do que se repete. A equipe entra só onde faz diferença.</p>
+    <div class="stats">
+      <div class="stat"><b>1 caixa</b><span>todas as conversas no mesmo lugar</span></div>
+      <div class="stat"><b>IA + equipe</b><span>atendimento que não dorme e sabe passar a vez</span></div>
+      <div class="stat"><b>Minutos a meses</b><span>de acompanhamento automático por lead</span></div>
+      <div class="stat"><b>100% nosso</b><span>dados no nosso servidor, sem custo por usuário</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">A jornada do lead</div>
+    <h2>Do primeiro "oi" até a venda, sem ninguém cair no esquecimento</h2>
+    <p class="sub">Cada pessoa que chega vira um contato com histórico e um negócio no funil. A partir daí, o CRM garante que sempre exista uma próxima ação: uma resposta, um lembrete ou uma pessoa da equipe.</p>
+    <div class="journey">
+      <div class="step"><div class="num">1</div><h3>Chega</h3><p>Pelo WhatsApp, por formulário, por anúncio ou por outro sistema de vendas.</p></div>
+      <div class="step"><div class="num">2</div><h3>Vira contato</h3><p>Com nome, telefone, tags e todo o histórico guardado.</p></div>
+      <div class="step"><div class="num">3</div><h3>É atendido</h3><p>Pela IA na hora, ou por quem estiver livre na equipe.</p></div>
+      <div class="step"><div class="num">4</div><h3>Anda no funil</h3><p>O card avança de etapa sozinho ou com um arrastar.</p></div>
+      <div class="step"><div class="num">5</div><h3>É acompanhado</h3><p>Mensagens programadas até ele responder ou comprar.</p></div>
+      <div class="step"><div class="num">6</div><h3>Compra</h3><p>Recebe o acesso na hora e entra no pós-venda.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="off">
+  <div class="wrap">
+    <div class="kicker">Por dentro</div>
+    <h2>O que dá para fazer</h2>
+    <p class="sub">As telas abaixo são ilustrações feitas para esta página, com dados de exemplo. Elas mostram como cada parte funciona no dia a dia.</p>
+
+    <!-- FUNIL -->
+    <div class="show">
+      <div class="txt">
+        <span class="tag">Funis de venda</span>
+        <h3>Cada curso com o seu funil, cada negócio com a sua etapa</h3>
+        <p>O funil é um quadro com colunas. Cada lead é um card que anda da esquerda para a direita até a venda ou a perda.</p>
+        <ul class="bul">
+          <li>Um funil por produto ou lançamento, com etapas do seu jeito</li>
+          <li>Card muda de etapa sozinho quando acontece algo (boleto, compra, resposta)</li>
+          <li>Ações em grupo: mover, marcar e atribuir vários cards de uma vez</li>
+          <li>Importação de planilha para trazer listas antigas</li>
+        </ul>
+      </div>
+      <div class="mock">
+        <div class="mock-bar"><i></i><i></i><i></i><span>Funil · Lançamento de dezembro</span></div>
+        <div class="kanban">
+          <div class="col"><h4>Novo <b>24</b></h4>
+            <div class="card"><div class="n">Carlos M.</div><div class="m">Veio do anúncio · há 5 min</div><span class="pill">anúncio</span></div>
+            <div class="card"><div class="n">Renata S.</div><div class="m">Formulário da aula grátis</div><span class="pill">aula</span></div>
+            <div class="card"><div class="n">Diego P.</div><div class="m">Chamou no WhatsApp</div><span class="pill dk">IA atendendo</span></div>
+          </div>
+          <div class="col"><h4>Interessado <b>11</b></h4>
+            <div class="card"><div class="n">Marcos T.</div><div class="m">Pediu o conteúdo do curso</div><span class="pill">quente</span></div>
+            <div class="card"><div class="n">Júlia F.</div><div class="m">Perguntou do parcelamento</div><span class="pill gr">follow-up 2/4</span></div>
+          </div>
+          <div class="col"><h4>Boleto gerado <b>6</b></h4>
+            <div class="card"><div class="n">Paulo R.</div><div class="m">Vence amanhã</div><span class="pill gr">lembrete agendado</span></div>
+            <div class="card"><div class="n">Sônia L.</div><div class="m">Gerado hoje</div><span class="pill gr">lembrete agendado</span></div>
+          </div>
+          <div class="col won"><h4>Comprou <b>9</b></h4>
+            <div class="card"><div class="n">Rafael K.</div><div class="m">Acesso enviado</div><span class="pill">aluno</span></div>
+            <div class="card"><div class="n">Lúcia B.</div><div class="m">Acesso enviado</div><span class="pill">aluno</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INBOX + IA -->
+    <div class="show rev">
+      <div class="txt">
+        <span class="tag">Atendimento com IA</span>
+        <h3>Uma caixa de entrada para tudo, com um atendente virtual que conhece os cursos</h3>
+        <p>As conversas de todos os números caem no mesmo lugar. O agente de IA responde na hora com base no que a empresa ensinou a ele e chama uma pessoa quando precisa.</p>
+        <ul class="bul">
+          <li>Atendente virtual com base de conhecimento e memória de cada cliente</li>
+          <li>Vários agentes no mesmo número, cada um para um assunto</li>
+          <li>Passa a conversa para a equipe quando o assunto pede uma pessoa</li>
+          <li>Entende áudio, faz perguntas e já preenche a ficha do lead</li>
+          <li>Respostas rápidas prontas para a equipe</li>
+        </ul>
+      </div>
+      <div class="mock">
+        <div class="mock-bar"><i></i><i></i><i></i><span>Caixa de entrada</span></div>
+        <div class="inbox">
+          <div class="ilist">
+            <div class="it on"><div class="n">Diego P. <em>agora</em></div><div class="m">Serve para quem está começando?</div></div>
+            <div class="it"><div class="n">Júlia F. <em>3 min</em></div><div class="m">Dá para parcelar em 12x?</div></div>
+            <div class="it"><div class="n">Marcos T. <em>12 min</em></div><div class="m">Obrigado, vou ver o conteúdo</div></div>
+            <div class="it"><div class="n">Renata S. <em>1 h</em></div><div class="m">Áudio (0:42)</div></div>
+            <div class="it"><div class="n">Paulo R. <em>2 h</em></div><div class="m">Paguei agora</div></div>
+          </div>
+          <div class="chat">
+            <div class="msg in">Oi! Vi o anúncio do curso. Serve para quem está começando na área?<small>10:41</small></div>
+            <div class="msg out"><span class="ai">IA</span>Serve sim, Diego! O curso começa do básico e vai até o diagnóstico completo. Você já trabalha na área ou está começando agora?<small>10:41</small></div>
+            <div class="msg in">Trabalho há 2 anos, mas nunca mexi com esse sistema.<small>10:43</small></div>
+            <div class="msg out"><span class="ai">IA</span>Perfeito, é exatamente para esse momento. Quer que eu te mande a grade das aulas?<small>10:43</small></div>
+            <div class="sys">Tag "quer grade" aplicada · card movido para Interessado</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOLLOW-UP -->
+    <div class="show">
+      <div class="txt">
+        <span class="tag">Acompanhamento automático</span>
+        <h3>Sequências que esperam o tempo certo e param quando o cliente responde</h3>
+        <p>Você monta o roteiro uma vez: espera, mensagem, condição. O CRM executa para cada lead, no ritmo de cada um.</p>
+        <ul class="bul">
+          <li>Esperas de minutos até meses entre uma mensagem e outra</li>
+          <li>Para sozinho quando o lead responde ou compra</li>
+          <li>Condições: só manda se ainda não pagou, se tem tal tag, se está em tal etapa</li>
+          <li>Começa por evento ou por silêncio do lead</li>
+        </ul>
+      </div>
+      <div class="mock">
+        <div class="mock-bar"><i></i><i></i><i></i><span>Sequência · Recuperar boleto</span></div>
+        <div class="flowmock">
+          <div class="fstep"><div class="fic t">▶</div><div><b>Quando o boleto é gerado</b><span>Começa para cada lead que gerou boleto</span></div></div>
+          <div class="fstep"><div class="fic m">✉</div><div><b>Mensagem: boleto e passo a passo para pagar</b><span>Na hora</span></div></div>
+          <div class="fstep"><div class="fic w">⏱</div><div><b>Esperar 1 dia</b><span>Se pagar antes, a sequência termina</span></div></div>
+          <div class="fstep"><div class="fic c">?</div><div><b>Ainda não pagou?</b><span>Sim: segue · Não: encerra</span></div></div>
+          <div class="fstep"><div class="fic m">✉</div><div><b>Lembrete: o boleto vence hoje</b><span>Com o link atualizado</span></div></div>
+          <div class="fstep"><div class="fic w">⏱</div><div><b>Esperar 2 dias</b><span>Respeitando o horário comercial</span></div></div>
+          <div class="fstep"><div class="fic m">✉</div><div><b>Oferta de ajuda de uma pessoa da equipe</b><span>E aviso para a equipe no painel</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RADAR -->
+    <div class="show rev">
+      <div class="txt">
+        <span class="tag">Radar</span>
+        <h3>Veja quem está esfriando antes de perder a venda</h3>
+        <p>O radar separa os negócios que pedem atenção agora, os que estão em risco e os que estão andando bem. Ninguém precisa ficar caçando lead parado.</p>
+        <ul class="bul">
+          <li>Crítico, em risco e em voo, atualizado o tempo todo</li>
+          <li>Central de avisos com tudo o que precisa de uma pessoa</li>
+          <li>Pedidos que a IA não resolve viram casos para a equipe decidir</li>
+        </ul>
+      </div>
+      <div class="mock">
+        <div class="mock-bar"><i></i><i></i><i></i><span>Radar</span></div>
+        <div class="radar">
+          <div class="rcol c1"><h4>Crítico <i>3</i></h4>
+            <div class="rrow">Júlia F. <em>sem resposta há 3 dias</em></div>
+            <div class="rrow">Sônia L. <em>boleto vence hoje</em></div>
+            <div class="rrow">Rui A. <em>pediu uma pessoa</em></div>
+          </div>
+          <div class="rcol c2"><h4>Em risco <i>7</i></h4>
+            <div class="rrow">Marcos T. <em>esfriando</em></div>
+            <div class="rrow">Paula N. <em>leu e não respondeu</em></div>
+            <div class="rrow">Igor V. <em>parado na etapa</em></div>
+          </div>
+          <div class="rcol c3"><h4>Em voo <i>18</i></h4>
+            <div class="rrow">Diego P. <em>conversando com a IA</em></div>
+            <div class="rrow">Renata S. <em>assistiu à aula</em></div>
+            <div class="rrow">Lara C. <em>quer a grade</em></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RELATORIOS -->
+    <div class="show">
+      <div class="txt">
+        <span class="tag">Números</span>
+        <h3>Desempenho do funil, da equipe e da IA em um painel</h3>
+        <p>Dá para ver onde os leads travam, por que as vendas se perdem, quanto a IA custou e de qual anúncio veio cada venda.</p>
+        <ul class="bul">
+          <li>Conversão etapa por etapa e motivos de perda</li>
+          <li>Meta de vendas e atividades da equipe</li>
+          <li>Uso e orçamento da IA sob controle</li>
+          <li>Resultado dos anúncios ligado às vendas</li>
+        </ul>
+      </div>
+      <div class="mock">
+        <div class="mock-bar"><i></i><i></i><i></i><span>Desempenho · dezembro</span></div>
+        <div class="dash">
+          <div class="kpi"><span>Leads novos</span><b>412</b></div>
+          <div class="kpi"><span>Vendas</span><b>37</b></div>
+          <div class="kpi"><span>Atendidos pela IA</span><b>71%</b></div>
+          <div class="kpi wide"><span>Funil do lançamento</span>
+            <div class="funnel">
+              <div style="width:100%">Novo · 412</div>
+              <div style="width:62%">Interessado · 256</div>
+              <div style="width:31%;background:var(--ciano-esc);color:#fff">Boleto ou carrinho · 128</div>
+              <div style="width:12%;background:var(--preto);color:var(--ciano)">Comprou · 37</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="ilustra">Telas e números ilustrativos, só para mostrar como cada recurso funciona.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">Automação</div>
+    <h2>Regras simples: quando, se, então</h2>
+    <p class="sub">Qualquer pessoa da equipe monta uma regra sem programar. Ela roda na hora, toda vez que o evento acontecer.</p>
+    <div class="rule3">
+      <div class="rblk dk"><div class="w">Quando</div><p>Algo acontece: contato novo, compra aprovada, mudança de etapa, tag aplicada, mensagem recebida.</p></div>
+      <div class="rarrow"></div>
+      <div class="rblk"><div class="w">Se</div><p>As condições batem: produto certo, etapa certa, tem ou não tem tal tag.</p></div>
+      <div class="rarrow"></div>
+      <div class="rblk" style="border-color:var(--ciano);background:var(--ciano-cl)"><div class="w">Então</div><p>O CRM age: manda mensagem, move o card, aplica tag, atribui a alguém, avisa outro sistema.</p></div>
+    </div>
+    <div class="ex">
+      <div class="node"><span class="tag">Exemplo</span><h3>Compra aprovada</h3><p>Manda o login e a senha na hora, marca como aluno e move para "Comprou".</p></div>
+      <div class="node"><span class="tag">Exemplo</span><h3>Pediu reembolso</h3><p>Avisa a equipe, pausa as mensagens de venda e abre um caso.</p></div>
+      <div class="node"><span class="tag">Exemplo</span><h3>Lead de anúncio</h3><p>Entra no funil certo, recebe boas-vindas e a IA começa a conversa.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="off">
+  <div class="wrap">
+    <div class="kicker">Tudo o que vem junto</div>
+    <h2>Mais recursos do dia a dia</h2>
+    <div class="mods">
+      <div class="mod"><div class="ic">◎</div><h3>Campanhas</h3><p>A mesma mensagem para uma lista, no ritmo seguro do número, com teste antes de disparar.</p></div>
+      <div class="mod"><div class="ic">▣</div><h3>Agenda</h3><p>Agendamentos com tipos de atendimento e lembretes automáticos para o cliente.</p></div>
+      <div class="mod"><div class="ic">§</div><h3>Propostas e produtos</h3><p>Catálogo de produtos, modelos de proposta e acompanhamento do que foi enviado.</p></div>
+      <div class="mod"><div class="ic">#</div><h3>Contatos, empresas e tags</h3><p>Ficha completa de cada pessoa, com marcadores que filtram e disparam regras.</p></div>
+      <div class="mod"><div class="ic">☰</div><h3>Tarefas</h3><p>Tarefas e planos de tarefa por negócio, para ninguém esquecer o próximo passo.</p></div>
+      <div class="mod"><div class="ic">⇄</div><h3>Distribuição da equipe</h3><p>Rodízio, fila aberta ou quem tem menos conversas. Cada um vê o que precisa.</p></div>
+      <div class="mod"><div class="ic">↘</div><h3>Entrada de leads</h3><p>Formulários e outros sistemas mandam leads direto para o funil certo.</p></div>
+      <div class="mod"><div class="ic">↗</div><h3>Avisos para outros sistemas</h3><p>O CRM avisa outras ferramentas quando algo importante acontece.</p></div>
+      <div class="mod"><div class="ic">☏</div><h3>Celular</h3><p>App no celular para a equipe atender de qualquer lugar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="kicker">Na prática</div>
+    <h2>Como isso vende cursos na Haja Create</h2>
+    <p class="sub">Os mesmos recursos se encaixam nos momentos que fazem a diferença em um lançamento.</p>
+    <div class="cases">
+      <div class="case"><div class="when">Compra aprovada</div><h3>Acesso entregue em segundos</h3><ol><li>A venda é aprovada na plataforma de pagamento</li><li>O CRM manda as boas-vindas com o login</li><li>O aluno entra no pós-venda e no grupo</li></ol></div>
+      <div class="case"><div class="when">Boleto gerado</div><h3>Menos boleto esquecido</h3><ol><li>O lead recebe o boleto e o passo a passo</li><li>Lembretes no dia certo, até pagar</li><li>Se não pagar, alguém da equipe entra</li></ol></div>
+      <div class="case"><div class="when">Carrinho abandonado</div><h3>Recuperação no tempo certo</h3><ol><li>A IA pergunta o que travou a compra</li><li>Responde dúvidas de preço e parcelamento</li><li>Para tudo assim que a pessoa compra</li></ol></div>
+      <div class="case"><div class="when">Lançamento</div><h3>Um funil por lançamento</h3><ol><li>Leads da aula gratuita entram já marcados</li><li>Lembretes da aula e da abertura do carrinho</li><li>Painel mostra a conversão em tempo real</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">Controle</div>
+    <h2>Seguro, nosso e sob controle</h2>
+    <div class="ctrl">
+      <div class="rule"><div class="n">01</div><h3>Os dados são nossos</h3><p>Tudo fica no nosso servidor. Nenhuma base de clientes em nuvem de terceiros.</p></div>
+      <div class="rule"><div class="n">02</div><h3>Sem custo por usuário</h3><p>A equipe pode crescer sem a conta crescer junto.</p></div>
+      <div class="rule"><div class="n">03</div><h3>Backup todo dia</h3><p>Cópia criptografada todas as noites, guardada fora do servidor.</p></div>
+      <div class="rule"><div class="n">04</div><h3>IA com freio</h3><p>A IA passa por verificações antes de enviar e começa em modo de teste.</p></div>
+      <div class="rule"><div class="n">05</div><h3>Número protegido</h3><p>Ritmo, janela e limite diário de envio para não queimar o número.</p></div>
+      <div class="rule"><div class="n">06</div><h3>Acesso por papel</h3><p>Atendente, gerente e administrador veem só o que precisam. LGPD incluída.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="logo-branco.png" alt="Haja Create">
+    <p>CRM Haja Create · dezembro de 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
